@@ -1,14 +1,5 @@
+.env
 venv/
+.venv/
 __pycache__/
 *.pyc
-
-node_modules/
-dist/
-
-.env
-.env.*
-!.env.example
-
-.vscode/
-.DS_Store
-Thumbs.db

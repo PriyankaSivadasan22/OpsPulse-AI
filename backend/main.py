@@ -42,3 +42,20 @@ def prediction(
     disk: float = Query(50, ge=0, le=100)
 ):
     return predict_incident(cpu, memory, disk)
+@app.get("/api/monitoring")
+def monitoring():
+    return get_system_metrics()
+@app.post("/api/predict")
+def predict(data: dict):
+
+    cpu = data["cpu"]
+    memory = data["memory"]
+    disk = data["disk"]
+
+    result = predict_incident(
+        cpu,
+        memory,
+        disk
+    )
+
+    return result
